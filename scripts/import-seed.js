@@ -4,6 +4,12 @@ const fs = require('fs');
 const path = require('path');
 const {createClient} = require('@sanity/client');
 
+// LET OP: dit script overschrijft een pagina volledig met de inhoud van
+// het bijbehorende seed-bestand. Is die pagina sindsdien rechtstreeks in
+// Sanity bewerkt (bijvoorbeeld door Sonja), draai dan EERST
+// `node scripts/pull-seed.js <paginanaam>` om die wijzigingen hierheen
+// te halen, voeg daar pas je toevoeging aan toe, en importeer dan pas.
+
 const SEED_DIR = path.join(__dirname, '..', 'sanity', 'seed-data');
 
 // Sanity vereist dat elk object in een array-veld een unieke `_key` heeft,

@@ -22,7 +22,10 @@ async function fetchContent(pageName) {
   }
 
   const {createClient} = require('@sanity/client');
-  const client = createClient({projectId, dataset, apiVersion: '2024-01-01', useCdn: true});
+  // useCdn: false, want de build draait maar één keer per deploy (niet per
+  // bezoeker) en moet daarom altijd de net-gepubliceerde inhoud zien, niet
+  // een eventueel nog niet bijgewerkte CDN-cache.
+  const client = createClient({projectId, dataset, apiVersion: '2024-01-01', useCdn: false});
   return client.fetch(`*[_type == $type][0]`, {type: `${pageName}Page`});
 }
 

@@ -19,6 +19,7 @@
       <h1 class="site-name site-name--schrijfclub visually-hidden">Schrijfclub Wageningen</h1>
     </div>
     <div class="header-right">
+      <a class="nav-cta header-nieuwsbrief" href="nieuwsbrief.html">Nieuwsbrief</a>
       <a class="nav-cta" href="schrijfclub-contact.html">Aanmelden &amp; Contact</a>
       <a class="header-back" href="https://sonjavanderarend.nl/">Naar Sonja&rsquo;s website <span class="pink-accent arrow-speels">&#10132;</span></a>
     </div>
@@ -38,7 +39,7 @@
 Arboretumlaan 1, Wageningen.
         </p>
         <p class="sub schrijfclub-agenda">
-          <span class="pink-accent arrow-speels">&#10132;</span> Bekijk de actuele data in de <a class="link-plain" href="https://decultuurwerkplaats.nl/agenda/">agenda van de Cultuurwerkplaats</a>.
+          <span class="icon-calendar" aria-hidden="true"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15" rx="2"/><line x1="3.5" y1="9.5" x2="20.5" y2="9.5"/><line x1="7.5" y1="3" x2="7.5" y2="6.5"/><line x1="16.5" y1="3" x2="16.5" y2="6.5"/></svg></span>Bekijk de actuele data in de <a class="link-plain" href="https://decultuurwerkplaats.nl/agenda/">agenda van de Cultuurwerkplaats</a> <span class="pink-accent arrow-speels">&#10132;</span>
         </p>
       </div>
     </div>
@@ -59,7 +60,7 @@ Arboretumlaan 1, Wageningen.
           Loop gerust binnen en schuif aan
         </p>
       </div>
-      <div class="offer-card kopbalk-roze">
+      <div class="offer-card card-cta-right kopbalk-roze">
         <h3>Schrijfclub Wageningen</h3>
         <p>
           Bij Schrijfclub Wageningen schrijf je in een vaste groep van 6 tot 10 mensen, met schrijfoefeningen en begeleiding van Sonja of een andere schrijfdocent.
@@ -73,8 +74,9 @@ Arboretumlaan 1, Wageningen.
           <li><strong>Waga write club</strong>: Donderdagavond 19:30–21:30, elke 2 weken.</li>
         </ul>
         <p>
-          <a href="schrijfclub-contact.html"><strong>Wil je een keer komen kennismaken? Neem contact op</strong> <span class="pink-accent arrow-speels">&#10132;</span></a>
+          Wil je een keer komen kennismaken?
         </p>
+        <a class="btn-dark" href="schrijfclub-contact.html">Neem contact op <span class="pink-accent arrow-speels">&#10132;</span></a>
       </div>
       <div class="offer-card kopbalk-roze">
         <h3>Tweede Wageningse Schrijversborrel</h3>
@@ -95,14 +97,32 @@ Arboretumlaan 1, Wageningen.
         </p>
         <a class="btn-dark" href="schrijfclub-contact.html">Curious? Sign up <span class="pink-accent arrow-speels">&#10132;</span></a>
       </div>
-      <div class="offer-card kopbalk-lichtroze">
+      <div class="offer-card card-cta-right kopbalk-lichtroze">
         <h3>KrisKrasKlup (9–12 jaar)</h3>
         <p>
-          De KrisKrasKlup is de club van Schrijfclub Wageningen voor kinderen: ze schrijven en tekenen er hun eigen verhalen, samen met Sonja (schrijven) en Carlijn van WentinkArt (tekenen).
+          De KrisKrasKlup wordt de nieuwe club van Schrijfclub Wageningen voor kinderen: vanaf januari 2027 schrijven en tekenen ze er hun eigen verhalen, samen met Sonja (schrijven) en Carlijn van WentinkArt (tekenen).
         </p>
-        <p>
-          <a href="schrijfclub-contact.html">Interesse? Laat het weten</a> <span class="pink-accent arrow-speels">&#10132;</span>
-        </p>
+        <a class="btn-dark" href="schrijfclub-contact.html">Interesse? Laat het weten <span class="pink-accent arrow-speels">&#10132;</span></a>
+      </div>
+      <div class="offer-card offer-card--doneer">
+        <h3>Doneer</h3>
+        <div class="doneer-row">
+          <div class="doneer-qr-vak">
+            <img class="doneer-qr" src="images/donatie-qr.png" width="140" height="140" alt="QR-code om te doneren aan Stichting Schrijfplezier">
+          </div>
+          <div class="doneer-tekst">
+            <p>
+              Met een extra donatie aan Stichting Schrijfplezier help je mee om schrijfplezier toegankelijk te houden voor iedereen, en nieuwe activiteiten zoals de KrisKrasKlup te ontwikkelen.
+            </p>
+            <p class="doneer-scaninstructie">Scan de QR-code vanuit je bank-app voor een donatie van 5 euro.</p>
+            <p class="doneer-iban">
+              Liever een ander bedrag? Maak over naar Stichting Schrijfplezier, IBAN NL72 RABO 0359 2797 75<br>
+              o.v.v. &ldquo;Donatie Schrijfclub Wageningen&rdquo;
+            </p>
+            <p class="doneer-thanks" id="doneer-thanks" hidden>Bedankt voor je bijdrage aan meer schrijfplezier.</p>
+            <button type="button" class="link-plain doneer-toggle" id="doneer-toggle">Ik heb gedoneerd <span class="pink-accent arrow-speels">&#10132;</span></button>
+          </div>
+        </div>
       </div>
     </div>
 
@@ -122,6 +142,17 @@ Arboretumlaan 1, Wageningen.
   </div>
   <p class="hero-footer-note--desktop">Schrijfclub Wageningen is een activiteit van Stichting Schrijfplezier.</p>
 </footer>
+
+<script>
+  var doneerKnop = document.getElementById('doneer-toggle');
+  var doneerDank = document.getElementById('doneer-thanks');
+  if (doneerKnop && doneerDank) {
+    doneerKnop.addEventListener('click', function () {
+      doneerDank.hidden = false;
+      doneerKnop.hidden = true;
+    });
+  }
+</script>
 
 </body>
 </html>

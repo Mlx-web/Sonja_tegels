@@ -401,6 +401,33 @@ body.page-schrijfclub .btn-dark:hover {
   text-decoration-thickness: 2px;
 }
 
+/* De contactknop krijgt de kleur van de kopbalk van zijn eigen kaartje,
+   net als bij Waga Write Club (navy kopbalk + navy knop). */
+body.page-schrijfclub .offer-card.kopbalk-roze .btn-dark {
+  background: var(--schrijfclub-roze);
+}
+
+body.page-schrijfclub .offer-card.kopbalk-roze .btn-dark:hover {
+  background: var(--schrijfclub-roze);
+  text-decoration-color: var(--schrijfclub-navy);
+}
+
+/* Op de roze knop valt het roze pijltje weg tegen de achtergrond: hier
+   wit, zoals de rest van de knoptekst. */
+body.page-schrijfclub .offer-card.kopbalk-roze .btn-dark .pink-accent {
+  color: #fff;
+}
+
+body.page-schrijfclub .offer-card.kopbalk-lichtroze .btn-dark {
+  background: var(--schrijfclub-lichtroze);
+  color: var(--schrijfclub-navy);
+}
+
+body.page-schrijfclub .offer-card.kopbalk-lichtroze .btn-dark:hover {
+  background: var(--schrijfclub-lichtroze);
+  text-decoration-color: var(--schrijfclub-roze);
+}
+
 /* Aanmeldpagina van de schrijfclub: verstuurknop in dezelfde stijl als
    de rest van de pagina (vierkant, donkerblauw). */
 body.page-schrijfclub .contact-submit {
@@ -444,7 +471,8 @@ body.page-schrijfclub .offer-card {
 /* Elk kaartje krijgt zijn eigen, iets sterkere kanteling in plaats van
    de standaard afwisseling — oogt losser, minder uniform. Volgorde:
    Write Here Write Now, Schrijfclub Wageningen, Schrijversborrel
-   (automatisch toegevoegd vanaf de homepage), Waga, KrisKrasKlup. */
+   (automatisch toegevoegd vanaf de homepage), Waga, KrisKrasKlup,
+   Doneer. */
 body.page-schrijfclub .offer-grid--schrijven .offer-card:nth-child(1) {
   transform: rotate(-1deg);
 }
@@ -465,17 +493,22 @@ body.page-schrijfclub .offer-grid--schrijven .offer-card:nth-child(5) {
   transform: rotate(-0.6deg);
 }
 
+body.page-schrijfclub .offer-grid--schrijven .offer-card:nth-child(6) {
+  transform: rotate(0.5deg);
+}
+
 body.page-schrijfclub .offer-grid--schrijven .offer-card:nth-child(1):hover,
 body.page-schrijfclub .offer-grid--schrijven .offer-card:nth-child(2):hover,
 body.page-schrijfclub .offer-grid--schrijven .offer-card:nth-child(3):hover,
 body.page-schrijfclub .offer-grid--schrijven .offer-card:nth-child(4):hover,
-body.page-schrijfclub .offer-grid--schrijven .offer-card:nth-child(5):hover {
+body.page-schrijfclub .offer-grid--schrijven .offer-card:nth-child(5):hover,
+body.page-schrijfclub .offer-grid--schrijven .offer-card:nth-child(6):hover {
   transform: rotate(0deg);
 }
 
 /* Op mobiel (één kolom) een vaste volgorde: Schrijfclub Wageningen,
-   Write Here Write Now, Waga Write Club, KrisKrasKlup, en de
-   Schrijversborrel-aankondiging onderaan. */
+   Write Here Write Now, Waga Write Club, KrisKrasKlup, de
+   Schrijversborrel-aankondiging, en de donatiekaart helemaal onderaan. */
 @media (max-width: 720px) {
   body.page-schrijfclub .offer-grid--schrijven .offer-card:nth-child(1) {
     order: 2;
@@ -495,6 +528,10 @@ body.page-schrijfclub .offer-grid--schrijven .offer-card:nth-child(5):hover {
 
   body.page-schrijfclub .offer-grid--schrijven .offer-card:nth-child(5) {
     order: 4;
+  }
+
+  body.page-schrijfclub .offer-grid--schrijven .offer-card:nth-child(6) {
+    order: 6;
   }
 }
 
@@ -524,6 +561,93 @@ body.page-schrijfclub .offer-card.kopbalk-navy h3 {
 body.page-schrijfclub .offer-card.kopbalk-lichtroze h3 {
   background: var(--schrijfclub-lichtroze);
   color: var(--schrijfclub-navy);
+}
+
+/* Het donatiekaartje krijgt een zachte roze ondergrond in plaats van de
+   volle kopkleur van de activiteit-kaartjes, maar wel dezelfde
+   titelbalk, met de QR-code als eigen "kaartje-in-het-kaartje" links
+   en de tekst rechts. */
+body.page-schrijfclub .offer-card--doneer {
+  background: var(--schrijfclub-lichtroze);
+  border: none;
+}
+
+body.page-schrijfclub .offer-card--doneer .doneer-row {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+body.page-schrijfclub .offer-card--doneer .doneer-tekst {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+body.page-schrijfclub .offer-card--doneer .doneer-qr-vak {
+  flex: 0 0 auto;
+  background: #fff;
+  padding: 10px;
+  border-radius: 10px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.12);
+}
+
+body.page-schrijfclub .offer-card--doneer .doneer-qr {
+  display: block;
+  width: 110px;
+  height: 110px;
+  border-radius: 4px;
+}
+
+body.page-schrijfclub .offer-card--doneer .doneer-scaninstructie {
+  margin-top: 12px;
+  margin-bottom: 0;
+  font-weight: 400;
+  font-size: 0.85rem;
+  color: var(--ink);
+}
+
+body.page-schrijfclub .offer-card--doneer .doneer-iban {
+  margin-top: 8px;
+  margin-bottom: 0;
+  font-size: 0.8rem;
+  line-height: 1.5;
+  color: var(--ink);
+}
+
+body.page-schrijfclub .offer-card--doneer .doneer-thanks {
+  font-weight: 700;
+  color: var(--schrijfclub-roze);
+}
+
+body.page-schrijfclub .offer-card--doneer .doneer-toggle {
+  display: inline-block;
+  margin-top: 6px;
+  background: none;
+  border: none;
+  padding: 0;
+  font: inherit;
+  cursor: pointer;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+body.page-schrijfclub .offer-card--doneer .doneer-toggle:hover {
+  text-decoration: underline;
+}
+
+body.page-schrijfclub .offer-card--doneer .doneer-toggle[hidden] {
+  display: none;
+}
+
+@media (max-width: 720px) {
+  body.page-schrijfclub .offer-card--doneer .doneer-row {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  body.page-schrijfclub .offer-card--doneer .doneer-qr-vak {
+    align-self: center;
+  }
 }
 
 /* Op mobiel: de naam altijd bovenaan, alle knoppen (Terug naar homepage,
@@ -579,9 +703,15 @@ body.page-schrijfclub .offer-card.kopbalk-lichtroze h3 {
 
   /* Op mobiel verhuist "Naar Sonja's website" uit de header naar onderaan
      de pagina (zie .hero-footer-nav) — op desktop blijft hij gewoon
-     bovenin staan. */
+     bovenin staan. De nieuwsbrief-link blijft wel gewoon in de header
+     staan, ook op mobiel. */
   .page-schrijfclub .header-right .header-back {
     display: none;
+  }
+
+  .page-schrijfclub .header-right .header-nieuwsbrief {
+    display: inline-block;
+    order: 1;
   }
 }
 
@@ -728,7 +858,8 @@ main.home-main {
 .binnenkort-card h3 {
   margin: 0 0 6px;
   font-family: 'Fraunces', Georgia, serif;
-  font-size: 0.9rem;
+  font-size: 1.05rem;
+  font-weight: 700;
   line-height: 1.25;
 }
 
@@ -1153,6 +1284,23 @@ body.page-schrijfclub {
 
 body.page-schrijfclub .offer-grid--schrijven .offer-card {
   background: var(--schrijfclub-card-bg);
+  margin-bottom: 0;
+}
+
+/* Schrijfclub-pagina: de kaartvolgorde/positie ligt hier bewust vast (zie
+   de nth-child-regels verderop), dus deze pagina behoudt een echt grid
+   i.p.v. de kolom-indeling hierboven, die kaartjes zou herschikken. */
+body.page-schrijfclub .offer-grid--schrijven {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  align-items: start;
+  gap: 24px;
+}
+
+@media (max-width: 720px) {
+  body.page-schrijfclub .offer-grid--schrijven {
+    grid-template-columns: 1fr;
+  }
 }
 
 body.page-schrijfclub .tile-hero--compact .tile-hero-inner {
@@ -1231,6 +1379,78 @@ body.page-schrijfclub .tile-hero--compact .tile-hero-inner {
   width: 100%;
   height: 100%;
   fill: currentColor;
+}
+
+.icon-calendar {
+  display: inline-flex;
+  flex-shrink: 0;
+  width: 18px;
+  height: 18px;
+  margin-right: 6px;
+  vertical-align: -3px;
+  color: var(--schrijfclub-navy);
+}
+
+.icon-calendar svg {
+  width: 100%;
+  height: 100%;
+}
+
+/* ---------- Nieuwsbrief (Schrijfclub Wageningen) ---------- */
+
+.nieuwsbrief-artikel {
+  max-width: 700px;
+  margin: 0 auto;
+}
+
+.nieuwsbrief-datum {
+  margin: 0 0 4px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  font-size: 0.85rem;
+}
+
+.nieuwsbrief-titel {
+  margin: 0 0 24px;
+  font-family: 'Fraunces', Georgia, serif;
+  font-weight: 700;
+  font-size: 1.9rem;
+  color: var(--schrijfclub-navy);
+}
+
+.nieuwsbrief-sectie {
+  margin-top: 40px;
+  padding-top: 24px;
+  border-top: 2px solid var(--schrijfclub-lichtroze);
+}
+
+.nieuwsbrief-sectie h3 {
+  margin: 0 0 12px;
+  font-family: 'Fraunces', Georgia, serif;
+  font-weight: 700;
+  font-size: 1.3rem;
+  color: var(--schrijfclub-navy);
+}
+
+.nieuwsbrief-overzicht-kop {
+  margin: 20px 0 0;
+  font-weight: 700;
+  color: var(--schrijfclub-navy);
+}
+
+.nieuwsbrief-overzicht ul {
+  margin-top: 8px;
+}
+
+.nieuwsbrief-overzicht a {
+  font-weight: 600;
+  text-decoration: underline;
+}
+
+.nieuwsbrief-locatie {
+  margin-top: 20px;
+  font-size: 0.95rem;
+  color: var(--ink);
 }
 
 @media (max-width: 720px) {
@@ -1327,16 +1547,21 @@ body.page-schrijfclub .tile-hero--compact .tile-hero-inner {
    tekst op een gekleurde achtergrond en de beige pagina-achtergrond
    ertussen ---------- */
 
+/* Twee echt onafhankelijke kolommen (CSS-"masonry") in plaats van een
+   grid: elk kaartje sluit altijd aan op het vorige kaartje in zijn eigen
+   kolom, hoe lang de tekst in de andere kolom ook is. Een grid met rijen
+   kan dat niet: een rij wordt altijd zo hoog als het langste kaartje
+   erin, wat een kort kaartje een wit gat geeft, of het kaartje eronder
+   los laat hangen. */
 .offer-grid {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 24px;
+  columns: 2;
+  column-gap: 24px;
   margin: 40px 0;
 }
 
 @media (max-width: 720px) {
   .offer-grid {
-    grid-template-columns: 1fr;
+    columns: 1;
   }
 }
 
@@ -1348,6 +1573,8 @@ body.page-schrijfclub .tile-hero--compact .tile-hero-inner {
   box-shadow: 0 8px 18px rgba(0, 0, 0, 0.16);
   transform: rotate(-0.8deg);
   transition: transform 0.2s ease;
+  break-inside: avoid;
+  margin-bottom: 24px;
 }
 
 .offer-grid .offer-card:nth-child(even) {
@@ -1363,13 +1590,24 @@ body.page-schrijfclub .tile-hero--compact .tile-hero-inner {
 }
 
 .offer-card--wide {
-  grid-column: 1 / -1;
+  column-span: all;
+  /* Browsers schatten de kolomhoogte vóór een "column-span: all"-kaartje
+     soms iets te krap in (vooral als er maar één kaartje in die kolom
+     staat), waardoor dit kaartje er net overheen schuift. Extra marge
+     erboven voorkomt dat overlap sowieso, bij elke schermbreedte. */
+  margin-top: 40px;
 }
 
 .offer-card-stack {
   display: flex;
   flex-direction: column;
   gap: 24px;
+  break-inside: avoid;
+  margin-bottom: 24px;
+}
+
+.offer-card-stack .offer-card {
+  margin-bottom: 0;
 }
 
 .offer-card h3 {

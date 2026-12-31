@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="view-transition" content="same-origin">
+<title>{{title}} | Schrijfclub Wageningen</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Archivo+Narrow:wght@600&family=Barlow:wght@400&family=Fraunces:opsz,SOFT,WONK,wght@9..144,0,1,600..900&family=Public+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/homepage.css">
+</head>
+<body class="page-schrijfclub page-nieuwsbrief">
+
+<header class="site-top">
+  <div class="header-row">
+    <div class="header-left">
+      <a class="header-back" href="schrijfclubwageningen.html"><span class="arrow-speels arrow-speels--left">&#10132;</span> Terug naar Schrijfclub Wageningen</a>
+      <h1 class="site-name site-name--schrijfclub visually-hidden">Schrijfclub Wageningen</h1>
+    </div>
+  </div>
+</header>
+
+<main>
+  <div class="page-body">
+    <article class="nieuwsbrief-artikel">
+      <p class="sub nieuwsbrief-datum">{{datum}}</p>
+      <h2 class="nieuwsbrief-titel">{{title}}</h2>
+
+{{#each intro}}
+      <p>{{this}}</p>
+{{/each}}
+
+{{#each secties}}
+      <section class="nieuwsbrief-sectie">
+        <h3>{{titel}}</h3>
+{{#each body}}
+        <p>{{this}}</p>
+{{/each}}
+      </section>
+{{/each}}
+
+      <section class="nieuwsbrief-sectie nieuwsbrief-overzicht">
+        <h3>Overzicht van activiteiten</h3>
+        <p class="nieuwsbrief-overzicht-kop">Elke week:</p>
+        <ul>
+{{#each overzicht.elkeWeek}}
+          <li>{{this}}</li>
+{{/each}}
+        </ul>
+{{#if overzicht.elkeWeekMeerInfoUrl}}
+        <p><span class="pink-accent arrow-speels">&#10132;</span> <a href="{{overzicht.elkeWeekMeerInfoUrl}}" target="_blank" rel="noopener">{{overzicht.elkeWeekMeerInfoText}}</a></p>
+{{/if}}
+
+        <p class="nieuwsbrief-overzicht-kop">Kalender:</p>
+        <ul>
+{{#each overzicht.kalender}}
+          <li>{{this}}</li>
+{{/each}}
+        </ul>
+
+        <p class="nieuwsbrief-locatie">{{overzicht.locatie}}</p>
+      </section>
+    </article>
+  </div>
+</main>
+
+<footer class="site-bottom">
+  <div class="footer-links">
+    <a href="privacy.html">Privacy</a>
+    <a href="login.html">Berichten</a>
+    <a href="https://sonjavanderarend.sanity.studio/" target="_blank" rel="noopener">Beheer</a>
+  </div>
+</footer>
+
+</body>
+</html>

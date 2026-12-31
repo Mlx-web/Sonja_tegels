@@ -19,6 +19,7 @@
       <h1 class="site-name site-name--schrijfclub visually-hidden">Schrijfclub Wageningen</h1>
     </div>
     <div class="header-right">
+      <a class="nav-cta header-nieuwsbrief" href="nieuwsbrief.html">Nieuwsbrief</a>
       <a class="nav-cta" href="schrijfclub-contact.html">Aanmelden &amp; Contact</a>
       <a class="header-back" href="https://sonjavanderarend.nl/">Naar Sonja&rsquo;s website <span class="pink-accent arrow-speels">&#10132;</span></a>
     </div>
@@ -37,7 +38,7 @@
           <span class="icon-pin" aria-hidden="true"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 2C7.58 2 4 5.58 4 10c0 5.25 6.5 11.5 7.3 12.2a1 1 0 0 0 1.4 0C13.5 21.5 20 15.25 20 10c0-4.42-3.58-8-8-8zm0 11a3 3 0 1 1 0-6 3 3 0 0 1 0 6z"/></svg></span>{{subLocation}}
         </p>
         <p class="sub schrijfclub-agenda">
-          <span class="pink-accent arrow-speels">&#10132;</span> {{schrijfclub.agendaLead}} <a class="link-plain" href="{{schrijfclub.agendaUrl}}">{{schrijfclub.agendaLinkText}}</a>.
+          <span class="icon-calendar" aria-hidden="true"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15" rx="2"/><line x1="3.5" y1="9.5" x2="20.5" y2="9.5"/><line x1="7.5" y1="3" x2="7.5" y2="6.5"/><line x1="16.5" y1="3" x2="16.5" y2="6.5"/></svg></span>{{schrijfclub.agendaLead}} <a class="link-plain" href="{{schrijfclub.agendaUrl}}">{{schrijfclub.agendaLinkText}}</a> <span class="pink-accent arrow-speels">&#10132;</span>
         </p>
       </div>
     </div>
@@ -58,7 +59,7 @@
           {{writeHere.invite}}
         </p>
       </div>
-      <div class="offer-card kopbalk-roze">
+      <div class="offer-card card-cta-right kopbalk-roze">
         <h3>{{schrijfclub.title}}</h3>
         <p>
           {{schrijfclub.intro}}
@@ -69,8 +70,9 @@
 {{/each}}
         </ul>
         <p>
-          <a href="schrijfclub-contact.html"><strong>{{schrijfclub.closing}}</strong> <span class="pink-accent arrow-speels">&#10132;</span></a>
+          {{schrijfclub.closing}}
         </p>
+        <a class="btn-dark" href="schrijfclub-contact.html">Neem contact op <span class="pink-accent arrow-speels">&#10132;</span></a>
       </div>
 {{#each extraCards}}
       <div class="offer-card kopbalk-roze">
@@ -96,14 +98,32 @@
 {{/each}}
         <a class="btn-dark" href="schrijfclub-contact.html">{{waga.ctaText}} <span class="pink-accent arrow-speels">&#10132;</span></a>
       </div>
-      <div class="offer-card kopbalk-lichtroze">
+      <div class="offer-card card-cta-right kopbalk-lichtroze">
         <h3>{{kriskrasklup.title}}</h3>
         <p>
           {{kriskrasklup.intro}}
         </p>
-        <p>
-          <a href="schrijfclub-contact.html">Interesse? Laat het weten</a> <span class="pink-accent arrow-speels">&#10132;</span>
-        </p>
+        <a class="btn-dark" href="schrijfclub-contact.html">Interesse? Laat het weten <span class="pink-accent arrow-speels">&#10132;</span></a>
+      </div>
+      <div class="offer-card offer-card--doneer">
+        <h3>{{doneer.title}}</h3>
+        <div class="doneer-row">
+          <div class="doneer-qr-vak">
+            <img class="doneer-qr" src="images/donatie-qr.png" width="140" height="140" alt="QR-code om te doneren aan {{doneer.tenaamstelling}}">
+          </div>
+          <div class="doneer-tekst">
+            <p>
+              {{doneer.intro}}
+            </p>
+            <p class="doneer-scaninstructie">Scan de QR-code vanuit je bank-app voor een donatie van 5 euro.</p>
+            <p class="doneer-iban">
+              Liever een ander bedrag? Maak over naar {{doneer.tenaamstelling}}, IBAN {{doneer.iban}}<br>
+              o.v.v. &ldquo;{{doneer.omschrijving}}&rdquo;
+            </p>
+            <p class="doneer-thanks" id="doneer-thanks" hidden>{{doneer.thanksText}}</p>
+            <button type="button" class="link-plain doneer-toggle" id="doneer-toggle">Ik heb gedoneerd <span class="pink-accent arrow-speels">&#10132;</span></button>
+          </div>
+        </div>
       </div>
     </div>
 
@@ -123,6 +143,17 @@
   </div>
   <p class="hero-footer-note--desktop">{{subStichting}}</p>
 </footer>
+
+<script>
+  var doneerKnop = document.getElementById('doneer-toggle');
+  var doneerDank = document.getElementById('doneer-thanks');
+  if (doneerKnop && doneerDank) {
+    doneerKnop.addEventListener('click', function () {
+      doneerDank.hidden = false;
+      doneerKnop.hidden = true;
+    });
+  }
+</script>
 
 </body>
 </html>

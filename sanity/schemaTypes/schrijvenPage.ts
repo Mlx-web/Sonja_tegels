@@ -124,6 +124,32 @@ export default defineType({
         defineField({name: 'signupUrl', title: 'Aanmeld-URL', type: 'url'}),
       ],
     }),
+    defineField({
+      name: 'doneer',
+      title: 'Kaartje: Doneer aan Stichting Schrijfplezier',
+      type: 'object',
+      fields: [
+        defineField({name: 'title', title: 'Titel', type: 'string'}),
+        defineField({name: 'intro', title: 'Introtekst', type: 'text', rows: 3}),
+        defineField({
+          name: 'iban',
+          title: 'IBAN',
+          type: 'string',
+          description: 'Bijvoorbeeld: NL72 RABO 0359 2797 75',
+        }),
+        defineField({
+          name: 'tenaamstelling',
+          title: 'Ten name van',
+          type: 'string',
+        }),
+        defineField({
+          name: 'omschrijving',
+          title: 'Omschrijving bij de overschrijving',
+          type: 'string',
+        }),
+        defineField({name: 'thanksText', title: 'Bedanktekst (na klikken)', type: 'string'}),
+      ],
+    }),
     cardField,
   ],
   preview: {

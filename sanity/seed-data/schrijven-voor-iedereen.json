@@ -16,7 +16,7 @@
     "agendaLead": "Bekijk de actuele data in de",
     "agendaLinkText": "agenda van de Cultuurwerkplaats",
     "agendaUrl": "https://decultuurwerkplaats.nl/agenda/",
-    "closing": "Wil je een keer komen kennismaken? Neem contact op"
+    "closing": "Wil je een keer komen kennismaken?"
   },
   "waga": {
     "title": "Waga Write Club",
@@ -40,11 +40,19 @@
   },
   "kriskrasklup": {
     "title": "KrisKrasKlup (9–12 jaar)",
-    "intro": "De KrisKrasKlup is de club van Schrijfclub Wageningen voor kinderen: ze schrijven en tekenen er hun eigen verhalen, samen met Sonja (schrijven) en Carlijn van WentinkArt (tekenen).",
+    "intro": "De KrisKrasKlup wordt de nieuwe club van Schrijfclub Wageningen voor kinderen: vanaf januari 2027 schrijven en tekenen ze er hun eigen verhalen, samen met Sonja (schrijven) en Carlijn van WentinkArt (tekenen).",
     "linkText": "Nieuwsgierig? Kijk mee in het Kris Kras Kluphuis",
     "linkUrl": "https://kriskraskluphuis.netlify.app/",
     "signupText": "Meld je aan",
     "signupUrl": "schrijfclub-contact.html"
+  },
+  "doneer": {
+    "title": "Doneer",
+    "intro": "Met een extra donatie aan Stichting Schrijfplezier help je mee om schrijfplezier toegankelijk te houden voor iedereen, en nieuwe activiteiten zoals de KrisKrasKlup te ontwikkelen.",
+    "iban": "NL72 RABO 0359 2797 75",
+    "tenaamstelling": "Stichting Schrijfplezier",
+    "omschrijving": "Donatie Schrijfclub Wageningen",
+    "thanksText": "Bedankt voor je bijdrage aan meer schrijfplezier."
   },
   "extraCards": []
 }

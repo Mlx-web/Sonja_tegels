@@ -7,6 +7,7 @@ import vakgenotenPage from './vakgenotenPage'
 import overMijPage from './overMijPage'
 import contactPage from './contactPage'
 import schrijfclubContactPage from './schrijfclubContactPage'
+import nieuwsbriefPage from './nieuwsbriefPage'
 
 export const schemaTypes = [
   indexPage,
@@ -18,4 +19,5 @@ export const schemaTypes = [
   overMijPage,
   contactPage,
   schrijfclubContactPage,
+  nieuwsbriefPage,
 ]

@@ -40,7 +40,25 @@ async function main() {
 
   const client = createClient({projectId, dataset, apiVersion: '2024-01-01', token, useCdn: false});
 
-  const files = fs.readdirSync(SEED_DIR).filter((f) => f.endsWith('.json'));
+  // Optioneel: geef één of meer paginanamen mee (zoals het bestand heet,
+  // zonder .json) om ALLEEN die pagina's te importeren, bijvoorbeeld:
+  //   node scripts/import-seed.js nieuwsbrief
+  // Zonder argumenten worden alle pagina's geïmporteerd, zoals voorheen —
+  // let op: dat overschrijft dan ook pagina's die je net in Sanity zelf
+  // had bijgewerkt.
+  const only = process.argv.slice(2);
+  const allFiles = fs.readdirSync(SEED_DIR).filter((f) => f.endsWith('.json'));
+  const files =
+    only.length > 0 ? allFiles.filter((f) => only.includes(f.replace(/\.json$/, ''))) : allFiles;
+
+  if (only.length > 0) {
+    const missing = only.filter((name) => !files.some((f) => f === `${name}.json`));
+    if (missing.length > 0) {
+      console.error(`Onbekende pagina('s): ${missing.join(', ')}`);
+      process.exit(1);
+    }
+  }
+
   for (const file of files) {
     const pageName = file.replace(/\.json$/, '');
     const type = `${pageName}Page`;

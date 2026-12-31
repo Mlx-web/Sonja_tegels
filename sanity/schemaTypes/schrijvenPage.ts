@@ -30,7 +30,7 @@ const cardField = defineField({
 
 export default defineType({
   name: 'schrijven-voor-iedereenPage',
-  title: 'Schrijven voor Iedereen',
+  title: 'Schrijfclub',
   type: 'document',
   fields: [
     defineField({name: 'pijler', title: 'Titel (boven het plaatje)', type: 'string'}),

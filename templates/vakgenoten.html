@@ -43,9 +43,13 @@
         </p>
 {{/each}}
 {{#if linkUrl}}
+{{#if linkAlsKnop}}
+        <a class="btn-dark" href="{{linkUrl}}">{{linkText}}</a>
+{{else}}
         <p>
           &rarr; <a href="{{linkUrl}}">{{linkText}}</a>
         </p>
+{{/if}}
 {{/if}}
       </div>
 {{/each}}

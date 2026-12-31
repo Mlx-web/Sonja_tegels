@@ -113,6 +113,7 @@ function homepageBinnenkortItem(item) {
     summary: firstSentence(item.body),
     linkText: item.linkText || 'Meer info',
     linkUrl: item.linkUrl || pageUrl,
+    linkAlsKnop: item.linkAlsKnop || false,
     color: TILE_COLOR[pageName],
     textColor: TILE_TEXT_COLOR[pageName],
     doelgroep: pageName,
@@ -185,7 +186,13 @@ async function withHomepageBinnenkort(content, pageName) {
   const index = await fetchContent('index');
   const extra = ((index && index.binnenkort) || [])
     .filter((item) => item.doelgroep === pageName)
-    .map((item) => ({title: item.title, body: item.body, linkText: item.linkText, linkUrl: item.linkUrl}));
+    .map((item) => ({
+      title: item.title,
+      body: item.body,
+      linkText: item.linkText,
+      linkUrl: item.linkUrl,
+      linkAlsKnop: item.linkAlsKnop,
+    }));
 
   if (!extra.length) return content;
 

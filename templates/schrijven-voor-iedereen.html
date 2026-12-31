@@ -83,9 +83,13 @@
         </p>
 {{/each}}
 {{#if linkUrl}}
+{{#if linkAlsKnop}}
+        <a class="btn-dark" href="{{linkUrl}}">{{linkText}} <span class="pink-accent arrow-speels">&#10132;</span></a>
+{{else}}
         <p>
           <span class="pink-accent arrow-speels">&#10132;</span> <a href="{{linkUrl}}">{{linkText}}</a>
         </p>
+{{/if}}
 {{/if}}
       </div>
 {{/each}}

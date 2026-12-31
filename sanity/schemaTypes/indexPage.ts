@@ -75,6 +75,13 @@ export default defineType({
                 'Voor het volledige kaartje op de doelgroep-pagina zelf, bijvoorbeeld een extern aanmeldformulier. Leeg laten om naar niets te linken.',
               type: 'url',
             }),
+            defineField({
+              name: 'linkAlsKnop',
+              title: 'Toon link als knop (op de doelgroep-pagina)',
+              description: 'Standaard is de link een tekstlinkje. Vink aan om er een duidelijke knop van te maken.',
+              type: 'boolean',
+              initialValue: false,
+            }),
           ],
           preview: {select: {title: 'title', subtitle: 'doelgroep'}},
         },

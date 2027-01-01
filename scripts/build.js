@@ -111,8 +111,12 @@ function homepageBinnenkortItem(item) {
     title: item.title,
     datum: item.datum || '',
     summary: firstSentence(item.body),
-    linkText: item.linkText || 'Meer info',
-    linkUrl: item.linkUrl || pageUrl,
+    // linkText/linkUrl zijn hier altijd "Meer info" -> de doelgroep-pagina,
+    // ongeacht wat er bij "... op de doelgroep-pagina" is ingevuld: dat
+    // veld is puur voor het volledige kaartje op de doelgroep-pagina zelf
+    // (zie withHomepageBinnenkort), niet voor dit homepage-kaartje.
+    linkText: 'Meer info',
+    linkUrl: pageUrl,
     linkAlsKnop: item.linkAlsKnop || false,
     color: TILE_COLOR[pageName],
     textColor: TILE_TEXT_COLOR[pageName],

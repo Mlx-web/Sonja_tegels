@@ -68,6 +68,37 @@ const DOELGROEP_LINK = {
   'schrijven-voor-iedereen': 'schrijvenvooriedereen.html',
 };
 
+// Komt overeen met de <option value="..."> van het categorie-veld in
+// templates/contact.html.
+const DOELGROEP_CATEGORIE = {
+  'schrijven-voor-iedereen': 'schrijfclub',
+  'kinderen-en-scholen': 'school',
+  'organisaties-en-professionals': 'organisatie',
+  vakgenoten: 'vakgenoten',
+};
+
+// Wijst een "aanmeldknop" naar Sonja's eigen contactpagina? Dan vult deze
+// functie automatisch het onderwerp (de titel van het kaartje) en de
+// categorie (de doelgroep) in als querystring-parameters, zodat
+// contact.js het berichtveld en de categorie op de contactpagina alvast
+// kan voorinvullen. Zo hoeft niemand bij het aanmaken van een kaartje iets
+// extra's in te vullen. Wijst de link ergens anders naartoe (bv. een
+// extern aanmeldformulier), dan gebeurt er niets.
+function withAanmeldgegevens(linkUrl, title, doelgroep) {
+  if (!linkUrl) return linkUrl;
+  let url;
+  try {
+    url = new URL(linkUrl);
+  } catch {
+    return linkUrl;
+  }
+  if (!/\/contact\.html$/.test(url.pathname)) return linkUrl;
+  if (title) url.searchParams.set('onderwerp', title);
+  const categorie = DOELGROEP_CATEGORIE[doelgroep];
+  if (categorie) url.searchParams.set('categorie', categorie);
+  return url.toString();
+}
+
 function summarize(value) {
   if (Array.isArray(value)) return value.join(' ');
   return value || '';
@@ -93,7 +124,7 @@ function binnenkortItem(card, pageName, {summaryField = 'body'} = {}) {
     title: card.title,
     summary: firstSentence(card[summaryField]),
     linkText: card.linkText || 'Meer info',
-    linkUrl: card.linkUrl || pageUrl,
+    linkUrl: card.linkUrl ? withAanmeldgegevens(card.linkUrl, card.title, pageName) : pageUrl,
     color: TILE_COLOR[pageName],
     textColor: TILE_TEXT_COLOR[pageName],
     doelgroep: pageName,
@@ -194,7 +225,7 @@ async function withHomepageBinnenkort(content, pageName) {
       title: item.title,
       body: item.body,
       linkText: item.linkText,
-      linkUrl: item.linkUrl,
+      linkUrl: withAanmeldgegevens(item.linkUrl, item.title, pageName),
       linkAlsKnop: item.linkAlsKnop,
     }));
 

@@ -16,7 +16,7 @@
 <header class="site-top">
   <div class="header-row">
     <div class="header-left">
-      <a class="header-back" href="index.html">&larr; Homepage</a>
+      <a class="header-back" href="index.html" onclick="if (document.referrer && document.referrer.indexOf(location.origin) === 0) { event.preventDefault(); history.back(); }">&larr; Terug</a>
       <h1 class="site-name">Sonja van der Arend</h1>
     </div>
     <div class="header-right">

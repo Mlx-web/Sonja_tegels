@@ -248,6 +248,20 @@ body.page-schrijfclub header.site-top .nav-cta {
   color: var(--schrijfclub-navy);
 }
 
+/* Nieuwsbrief mag opvallen naast "Aanmelden & Contact" — donkerblauw in
+   plaats van het lichte crème van de andere knop, zodat 'm meteen
+   herkenbaar is tegen de roze header. */
+body.page-schrijfclub header.site-top .header-nieuwsbrief {
+  background: var(--schrijfclub-navy);
+  color: #fff;
+}
+
+body.page-schrijfclub header.site-top .header-nieuwsbrief:hover,
+body.page-schrijfclub header.site-top .header-nieuwsbrief:active {
+  background: var(--ink);
+  color: #fff;
+}
+
 body.page-schrijfclub header.site-top .header-back {
   border-color: var(--schrijfclub-paper);
   color: var(--schrijfclub-paper);
@@ -704,6 +718,13 @@ body.page-schrijfclub .offer-card--doneer .doneer-toggle[hidden] {
      staan, ook op mobiel. */
   .page-schrijfclub .header-right .header-back {
     display: none;
+  }
+
+  /* Op de nieuwsbriefpagina is .header-back de enige terugknop (geen
+     aparte "Naar Sonja's website"-link), dus die moet ook op mobiel
+     gewoon zichtbaar blijven. */
+  .page-nieuwsbrief .header-right .header-back {
+    display: inline-block;
   }
 
   .page-schrijfclub .header-right .header-nieuwsbrief {
@@ -1402,18 +1423,6 @@ body.page-nieuwsbrief {
 .nieuwsbrief-kopbalk {
   background: var(--schrijfclub-roze);
   padding: 32px 32px 36px;
-  text-align: center;
-}
-
-.nieuwsbrief-kopbalk-sub {
-  margin: 0 0 6px;
-  font-family: 'Public Sans', sans-serif;
-  font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
-  font-size: 1.6rem;
-  color: #fff;
-  opacity: 0.9;
 }
 
 .nieuwsbrief-kopbalk-titel {
@@ -1422,8 +1431,14 @@ body.page-nieuwsbrief {
   font-weight: 900;
   text-transform: uppercase;
   letter-spacing: 0.02em;
-  font-size: 3rem;
+  font-size: clamp(1.8rem, 9vw, 3rem);
   color: #fff;
+}
+
+@media (min-width: 721px) {
+  .nieuwsbrief-kopbalk .nieuwsbrief-kopbalk-titel {
+    padding-top: 4px;
+  }
 }
 
 .nieuwsbrief-artikel {
